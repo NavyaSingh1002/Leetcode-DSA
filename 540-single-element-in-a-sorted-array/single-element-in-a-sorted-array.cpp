@@ -1,7 +1,7 @@
 class Solution {
 public:
     int singleNonDuplicate(vector<int>& nums) {
-        int low=1, high=nums.size()-2;
+        int low=1, high=nums.size()-1;
         if(nums.size()==1)
             return nums[0];
         if(nums[0]!=nums[1])
