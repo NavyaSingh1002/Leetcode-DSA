@@ -9,7 +9,7 @@
  */
 class Solution {
 public:
-    void markParents(TreeNode* root, unordered_map<TreeNode*, TreeNode*> &parent, TreeNode* target) {
+    void markParents(TreeNode* root, unordered_map<TreeNode*, TreeNode*> &parent) {
         queue<TreeNode*> q;
         q.push(root);
         while(!q.empty()) {
@@ -29,8 +29,7 @@ public:
 
     vector<int> distanceK(TreeNode* root, TreeNode* target, int k) {
         unordered_map<TreeNode*, TreeNode*> parent;
-        markParents(root, parent, target);
-
+        markParents(root, parent);
         unordered_map<TreeNode*, int> visited;
         queue<TreeNode*>q;
         q.push(target);
@@ -38,7 +37,7 @@ public:
         int dis=0;
         while(!q.empty()) {
             int size=q.size();
-            if(dis++==k)
+            if(dis==k)
                 break;
             for(int i=0; i<size; i++) {
                 TreeNode* node=q.front();
@@ -56,6 +55,7 @@ public:
                     visited[parent[node]]=1;
                 }
             }
+            dis++;
         }
         vector<int> ans;
         while(!q.empty()) {
